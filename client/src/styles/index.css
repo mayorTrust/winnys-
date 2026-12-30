@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   WINNYS DESIGN SYSTEM — GLOBAL EDITABLE TOKENS
+   Update these CSS variables to adapt the palette once official signage/logo
+   brand guidelines are finalized by management.
+   ============================================================================ */
+:root {
+  /* Hex tokens */
+  --winnys-red: #D92332;
+  --winnys-red-dark: #B91C29;
+  --winnys-red-soft: #FDF2F3;
+
+  --winnys-yellow: #FFC928;
+  --winnys-yellow-dark: #E8B212;
+  --winnys-yellow-soft: #FFF9E6;
+
+  --winnys-white: #FFFFFF;
+  --winnys-charcoal: #242424;
+  --winnys-ivory: #F7F5F1;
+  --winnys-muted: #777777;
+  --winnys-border: #EAEAEA;
+
+  /* RGB channel tokens for Tailwind alpha modifier support */
+  --winnys-red-rgb: 217 35 50;
+  --winnys-red-dark-rgb: 185 28 41;
+  --winnys-red-soft-rgb: 253 242 243;
+
+  --winnys-yellow-rgb: 255 201 40;
+  --winnys-yellow-dark-rgb: 232 178 18;
+  --winnys-yellow-soft-rgb: 255 249 230;
+
+  --winnys-white-rgb: 255 255 255;
+  --winnys-charcoal-rgb: 36 36 36;
+  --winnys-ivory-rgb: 247 245 241;
+  --winnys-muted-rgb: 119 119 119;
+  --winnys-border-rgb: 234 234 234;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    color: var(--winnys-charcoal);
+    background-color: var(--winnys-white);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--winnys-charcoal);
+  }
+}
+
+@layer components {
+  .container-winnys {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .input-winnys {
+    @apply w-full rounded-xl border border-winnys-border bg-white px-4 py-3 text-sm text-winnys-charcoal placeholder:text-winnys-muted/80 transition-colors duration-200 focus:border-winnys-red focus:outline-none focus:ring-2 focus:ring-winnys-red/15;
+  }
+
+  .label-winnys {
+    @apply mb-1.5 block text-sm font-medium text-winnys-charcoal;
+  }
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
